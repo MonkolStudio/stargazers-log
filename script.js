@@ -1,5 +1,38 @@
 const list = document.querySelector("#starred");
 const status = document.querySelector("#status");
+const searchInput = document.querySelector("#repository-search");
+
+let repositoryCount = 0;
+let repositoriesLoaded = false;
+
+function filterRepositories() {
+  if (!repositoriesLoaded) {
+    return;
+  }
+
+  const query = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  for (const item of list.children) {
+    const matches = item.dataset.name.includes(query);
+    item.hidden = !matches;
+    if (matches) {
+      visibleCount += 1;
+    }
+  }
+
+  if (!query) {
+    status.textContent = repositoryCount
+      ? `${repositoryCount} starred repositories`
+      : "No starred repositories yet.";
+  } else if (visibleCount) {
+    status.textContent = `Showing ${visibleCount} of ${repositoryCount} starred repositories.`;
+  } else {
+    status.textContent = `No repositories match "${searchInput.value}".`;
+  }
+}
+
+searchInput.addEventListener("input", filterRepositories);
 
 function isRepositoryEvent(event) {
   return (
@@ -27,8 +60,9 @@ fetch("events.json")
     const items = events.map((event) => {
       const item = document.createElement("li");
       const link = document.createElement("a");
+      item.dataset.name = event.name.toLowerCase();
       link.href = `https://github.com/${event.name}`;
-      link.textContent = event.name;    
+      link.textContent = event.name;
       link.rel = "noopener noreferrer";
 
       item.append(link, document.createTextNode(` — starred ${event.starred}`));
@@ -36,9 +70,9 @@ fetch("events.json")
     });
 
     list.replaceChildren(...items);
-    status.textContent = events.length
-      ? `${events.length} starred repositories`
-      : "No starred repositories yet.";
+    repositoryCount = events.length;
+    repositoriesLoaded = true;
+    filterRepositories();
   })
   .catch((error) => {
     console.error("Unable to display starred repositories:", error);
