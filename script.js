@@ -28,8 +28,7 @@ fetch("events.json")
       const item = document.createElement("li");
       const link = document.createElement("a");
       link.href = `https://github.com/${event.name}`;
-      link.textContent = event.name;
-      link.target = "_blank";
+      link.textContent = event.name;    
       link.rel = "noopener noreferrer";
 
       item.append(link, document.createTextNode(` — starred ${event.starred}`));
