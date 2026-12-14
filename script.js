@@ -1,10 +1,7 @@
 const list = document.querySelector("#starred");
 const status = document.querySelector("#status");
 const searchInput = document.querySelector("#repository-search");
-<<<<<<< Updated upstream
-=======
 const languageFilter = document.querySelector("#language-filter");
->>>>>>> Stashed changes
 
 let repositoryCount = 0;
 let repositoriesLoaded = false;
@@ -15,12 +12,6 @@ function filterRepositories() {
   }
 
   const query = searchInput.value.trim().toLowerCase();
-<<<<<<< Updated upstream
-  let visibleCount = 0;
-
-  for (const item of list.children) {
-    const matches = item.dataset.name.includes(query);
-=======
   const selectedLanguage = languageFilter.value.toLowerCase();
   let visibleCount = 0;
 
@@ -28,42 +19,29 @@ function filterRepositories() {
     const matches =
       item.dataset.name.includes(query) &&
       (!selectedLanguage || item.dataset.language === selectedLanguage);
->>>>>>> Stashed changes
     item.hidden = !matches;
     if (matches) {
       visibleCount += 1;
     }
   }
 
-<<<<<<< Updated upstream
-  if (!query) {
-=======
   if (!query && !selectedLanguage) {
->>>>>>> Stashed changes
     status.textContent = repositoryCount
       ? `${repositoryCount} starred repositories`
       : "No starred repositories yet.";
   } else if (visibleCount) {
     status.textContent = `Showing ${visibleCount} of ${repositoryCount} starred repositories.`;
-<<<<<<< Updated upstream
-  } else {
-    status.textContent = `No repositories match "${searchInput.value}".`;
-=======
   } else if (query && selectedLanguage) {
     status.textContent = `No repositories match "${searchInput.value}" in ${languageFilter.value}.`;
   } else if (query) {
     status.textContent = `No repositories match "${searchInput.value}".`;
   } else {
     status.textContent = `No starred repositories use ${languageFilter.value}.`;
->>>>>>> Stashed changes
   }
 }
 
 searchInput.addEventListener("input", filterRepositories);
-<<<<<<< Updated upstream
-=======
 languageFilter.addEventListener("change", filterRepositories);
->>>>>>> Stashed changes
 
 function isRepositoryEvent(event) {
   return (
@@ -103,14 +81,10 @@ fetch("events.json")
     const items = events.map((event) => {
       const item = document.createElement("li");
       const link = document.createElement("a");
-<<<<<<< Updated upstream
-      item.dataset.name = event.name.toLowerCase();
-=======
       const language = document.createElement("span");
       const date = document.createElement("span");
       item.dataset.name = event.name.toLowerCase();
       item.dataset.language = event.language.toLowerCase();
->>>>>>> Stashed changes
       link.href = `https://github.com/${event.name}`;
       link.textContent = event.name;
       link.rel = "noopener noreferrer";
